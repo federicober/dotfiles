@@ -1,0 +1,48 @@
+#!/bin/sh
+
+set -eu
+
+if command -v nvim >/dev/null 2>&1; then
+    exit 0
+fi
+
+{{- if eq .chezmoi.os "darwin" }}
+if ! command -v brew >/dev/null 2>&1; then
+    echo "Homebrew is required to install Neovim." >&2
+    exit 1
+fi
+
+brew install neovim
+{{- else if eq .chezmoi.os "linux" }}
+if command -v brew >/dev/null 2>&1; then
+    brew install neovim
+    exit 0
+fi
+
+if [ "$(id -u)" -eq 0 ]; then
+    SUDO=""
+elif command -v sudo >/dev/null 2>&1; then
+    SUDO="sudo"
+else
+    echo "Root access or sudo is required to install Neovim." >&2
+    exit 1
+fi
+
+if command -v apt-get >/dev/null 2>&1; then
+    $SUDO apt-get update
+    $SUDO apt-get install --yes neovim
+elif command -v dnf >/dev/null 2>&1; then
+    $SUDO dnf install --assumeyes neovim
+elif command -v pacman >/dev/null 2>&1; then
+    $SUDO pacman --sync --needed --noconfirm neovim
+elif command -v zypper >/dev/null 2>&1; then
+    $SUDO zypper --non-interactive install neovim
+elif command -v apk >/dev/null 2>&1; then
+    $SUDO apk add neovim
+elif command -v xbps-install >/dev/null 2>&1; then
+    $SUDO xbps-install --yes neovim
+else
+    echo "No supported package manager found; install Neovim manually." >&2
+    exit 1
+fi
+{{- end }}

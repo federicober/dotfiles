@@ -1,0 +1,22 @@
+#!/bin/sh
+
+set -eu
+
+if ! command -v oh-my-posh >/dev/null 2>&1; then
+{{- if eq .chezmoi.os "darwin" }}
+    if ! command -v brew >/dev/null 2>&1; then
+        echo "Homebrew is required to install Oh My Posh." >&2
+        exit 1
+    fi
+
+    brew install jandedobbeleer/oh-my-posh/oh-my-posh
+{{- else if eq .chezmoi.os "linux" }}
+    curl -s https://ohmyposh.dev/install.sh | bash -s
+{{- else }}
+    echo "Oh My Posh provisioning is only supported on macOS and Linux." >&2
+    exit 1
+{{- end }}
+fi
+
+oh-my-posh font install JetBrainsMono
+oh-my-posh font install Meslo

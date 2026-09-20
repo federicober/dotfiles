@@ -22,9 +22,9 @@ for file in $(find ~/.shrc.d -name '*.bash' -type f) ; do
   source "$file" ;
 done
 
-# Oh My Posh must be enabled after oh-my-zsh to ensure correct working
+# Oh My Posh is enabled after the shared shell configuration.
 if command oh-my-posh > /dev/null 2>&1 ; then
-    eval "$(oh-my-posh init zsh --config ~/.config/omp/config.toml)"
+    eval "$(oh-my-posh init bash --config ~/.config/omp/config.toml)"
 else
     echo "oh-my-posh not found"
     # PS1

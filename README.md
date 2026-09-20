@@ -2,11 +2,45 @@
 
 HaaS (linux Home as a Service) files using [`chezmoi`](https://www.chezmoi.io/)
 
-## Usage
+## Quick start
 
-1. Install [chezmoi](https://www.chezmoi.io/install/)
-2. `chezmoi init`
-3. `chezmoi apply`
+### macOS
+
+Install [Homebrew](https://brew.sh/) first if it is not already available. Then
+paste the following into Terminal:
+
+```bash
+brew install chezmoi
+chezmoi init --apply https://github.com/federicober/dotfiles.git
+exec "${SHELL:-/bin/zsh}"
+```
+
+### Linux
+
+Make sure `curl` and `unzip` are installed, then paste the following into your
+terminal:
+
+```bash
+sh -c "$(curl -fsLS https://get.chezmoi.io)" -- init --apply https://github.com/federicober/dotfiles.git
+exec "${SHELL:-/bin/sh}"
+```
+
+`chezmoi init --apply` will ask for your email address, preferred shell, and
+whether to install NVM and pyenv. It then applies the dotfiles, including Oh My
+Zsh, its configured plugins, Oh My Posh, Neovim, and the JetBrains Mono and
+Meslo Nerd Fonts. Restarting the shell makes the new prompt available
+immediately. Oh My Posh and Neovim are provisioned through Homebrew on macOS
+and Linuxbrew; Oh My Posh uses its official installer and Neovim uses a
+supported native package manager on other Linux distributions.
+
+The font installer works on macOS and Linux, but terminal font selection is a
+per-terminal setting: select **JetBrainsMono Nerd Font** or **Meslo LGM NF** in
+your terminal preferences to render Oh My Posh icons correctly.
+
+For other package managers or installation methods, see the official
+[chezmoi installation guide](https://www.chezmoi.io/install/), [Oh My Posh
+macOS guide](https://ohmyposh.dev/docs/installation/macos), and [Oh My Posh
+Linux guide](https://ohmyposh.dev/docs/installation/linux).
 
 ## Setup
 
