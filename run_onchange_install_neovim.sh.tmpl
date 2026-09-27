@@ -19,30 +19,22 @@ if command -v brew >/dev/null 2>&1; then
     exit 0
 fi
 
-if [ "$(id -u)" -eq 0 ]; then
-    SUDO=""
-elif command -v sudo >/dev/null 2>&1; then
-    SUDO="sudo"
-else
-    echo "Root access or sudo is required to install Neovim." >&2
-    exit 1
-fi
+case "$(uname -m)" in
+    x86_64|amd64) nvim_arch="x86_64" ;;
+    aarch64|arm64) nvim_arch="arm64" ;;
+    *)
+        echo "No rootless Neovim build is configured for $(uname -m)." >&2
+        exit 1
+        ;;
+esac
 
-if command -v apt-get >/dev/null 2>&1; then
-    $SUDO apt-get update
-    $SUDO apt-get install --yes neovim
-elif command -v dnf >/dev/null 2>&1; then
-    $SUDO dnf install --assumeyes neovim
-elif command -v pacman >/dev/null 2>&1; then
-    $SUDO pacman --sync --needed --noconfirm neovim
-elif command -v zypper >/dev/null 2>&1; then
-    $SUDO zypper --non-interactive install neovim
-elif command -v apk >/dev/null 2>&1; then
-    $SUDO apk add neovim
-elif command -v xbps-install >/dev/null 2>&1; then
-    $SUDO xbps-install --yes neovim
-else
-    echo "No supported package manager found; install Neovim manually." >&2
-    exit 1
-fi
+nvim_prefix="$HOME/.local/opt"
+nvim_directory="$nvim_prefix/nvim-linux-$nvim_arch"
+nvim_archive="$(mktemp)"
+trap 'rm -f "$nvim_archive"' EXIT
+
+mkdir -p "$nvim_prefix" "$HOME/.local/bin"
+curl -fsSL "https://github.com/neovim/neovim/releases/latest/download/nvim-linux-$nvim_arch.tar.gz" -o "$nvim_archive"
+tar -xzf "$nvim_archive" -C "$nvim_prefix"
+ln -sfn "$nvim_directory/bin/nvim" "$HOME/.local/bin/nvim"
 {{- end }}

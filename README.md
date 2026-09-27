@@ -17,8 +17,8 @@ exec "${SHELL:-/bin/zsh}"
 
 ### Linux
 
-Make sure `curl` and `unzip` are installed, then paste the following into your
-terminal:
+Make sure `curl`, `tar`, and `unzip` are installed, then paste the following
+into your terminal:
 
 ```bash
 sh -c "$(curl -fsLS https://get.chezmoi.io)" -- init --apply https://github.com/federicober/dotfiles.git
@@ -31,7 +31,7 @@ Zsh, its configured plugins, Oh My Posh, Neovim, and the JetBrains Mono and
 Meslo Nerd Fonts. Restarting the shell makes the new prompt available
 immediately. Oh My Posh and Neovim are provisioned through Homebrew on macOS
 and Linuxbrew; Oh My Posh uses its official installer and Neovim uses a
-supported native package manager on other Linux distributions.
+rootless user-local install under `~/.local` on other Linux distributions.
 
 The font installer works on macOS and Linux, but terminal font selection is a
 per-terminal setting: select **JetBrainsMono Nerd Font** or **Meslo LGM NF** in
