@@ -1,0 +1,14 @@
+#!/bin/sh
+
+set -eu
+
+{{- if or (eq .chezmoi.os "darwin") (eq .chezmoi.os "linux") }}
+if ! command -v herdr >/dev/null 2>&1; then
+    curl -fsSL https://herdr.dev/install.sh | sh
+fi
+
+herdr plugin install persiyanov/herdr-reviewr
+{{- else }}
+echo "Herdr provisioning is only supported on macOS and Linux." >&2
+exit 1
+{{- end }}

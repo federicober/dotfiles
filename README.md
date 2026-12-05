@@ -28,10 +28,13 @@ exec "${SHELL:-/bin/sh}"
 `chezmoi init --apply` will ask for your email address, preferred shell, and
 whether to install NVM and pyenv. It then applies the dotfiles, including Oh My
 Zsh, its configured plugins, Oh My Posh, Neovim, and the JetBrains Mono and
-Meslo Nerd Fonts. Restarting the shell makes the new prompt available
-immediately. Oh My Posh and Neovim are provisioned through Homebrew on macOS
-and Linuxbrew; Oh My Posh uses its official installer and Neovim uses a
-rootless user-local install under `~/.local` on other Linux distributions.
+Meslo Nerd Fonts, Herdr with the Herdr Reviewr plugin, and Codex CLI. Restarting
+the shell makes the new prompt available immediately. On macOS, it also installs iTerm2 and adds a **Dotfiles** profile
+that uses JetBrains Mono Nerd Font; select it as iTerm2's default profile. Oh
+My Posh and Neovim are provisioned through Homebrew on macOS and Linuxbrew
+where available. Oh My Posh and Herdr use their official installers;
+Neovim uses a rootless user-local install under `~/.local` on other Linux
+distributions. Codex CLI uses Homebrew on macOS and npm on Linux.
 
 The font installer works on macOS and Linux, but terminal font selection is a
 per-terminal setting: select **JetBrainsMono Nerd Font** or **Meslo LGM NF** in

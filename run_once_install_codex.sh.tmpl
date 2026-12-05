@@ -1,0 +1,24 @@
+#!/bin/sh
+
+set -eu
+
+{{- if or (eq .chezmoi.os "darwin") (eq .chezmoi.os "linux") }}
+if ! command -v codex >/dev/null 2>&1; then
+{{- if eq .chezmoi.os "darwin" }}
+    if ! command -v brew >/dev/null 2>&1; then
+        echo "Homebrew is required to install Codex CLI on macOS." >&2
+        exit 1
+    fi
+    brew install --cask codex
+{{- else }}
+    if ! command -v npm >/dev/null 2>&1; then
+        echo "Node.js and npm are required to install Codex CLI on Linux." >&2
+        exit 1
+    fi
+    npm install --global @openai/codex
+{{- end }}
+fi
+{{- else }}
+echo "Codex CLI provisioning is only supported on macOS and Linux." >&2
+exit 1
+{{- end }}

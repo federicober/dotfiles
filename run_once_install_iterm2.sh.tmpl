@@ -1,0 +1,14 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+
+set -eu
+
+if ! command -v brew >/dev/null 2>&1; then
+    echo "Homebrew is required to install iTerm2." >&2
+    exit 1
+fi
+
+if ! brew list --cask iterm2 >/dev/null 2>&1; then
+    brew install --cask iterm2
+fi
+{{- end }}
